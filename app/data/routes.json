@@ -1,0 +1,1241 @@
+{
+  "routes": [
+    {
+      "id": "mpc-btech-cse",
+      "title": "Intermediate MPC -> B.Tech CSE",
+      "stream": "Intermediate (MPC) & Engineering",
+      "duration_years": 6.0,
+      "cost_band": "medium",
+      "exams": ["TG EAPCET", "JEE Main"],
+      "riasec_weights": {
+        "R": 0.65,
+        "I": 0.95,
+        "A": 0.35,
+        "S": 0.25,
+        "E": 0.40,
+        "C": 0.65
+      },
+      "min_budget": "medium",
+      "first_jobs": [
+        "Software Developer",
+        "Backend Engineer",
+        "QA Automation Engineer"
+      ],
+      "skills": [
+        "Mathematics",
+        "Problem Solving",
+        "Python Basics",
+        "Computer Fundamentals",
+        "Data Structures",
+        "Web Development",
+        "Technical Documentation",
+        "Communication"
+      ],
+      "fallback_why": "Strong analytical and technical problem-solving fit, aligned with Telangana's MPC -> TG EAPCET -> B.Tech CSE software pathway.",
+      "honest_risk": "High entrance competition in TG EAPCET/JEE Main and 6 years of study before full-time earnings.",
+      "milestones": [
+        {
+          "id": "mpc-inter-1",
+          "title": "Class 11-12 MPC Foundations & Board Prep",
+          "stage": "Intermediate (Years 1-2)",
+          "block": "Learn",
+          "typical_duration_weeks": 78,
+          "task_templates": [
+            {
+              "title": "Master Intermediate MPC Core Chapters",
+              "detail": "Complete weekly Maths, Physics, and Chemistry concept summaries with TS BIE textbook problems.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Solve Timed EAPCET & JEE Practice Sets",
+              "detail": "Attempt 30 mixed MCQs under exam timing and log error patterns in a revision notebook.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Learn Python & Logic Fundamentals",
+              "detail": "Write small console programs using loops, functions, and lists to build coding fluency early.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Revise Formula Sheets Weekly",
+              "detail": "Review Trigonometry, Calculus, and Mechanics formula flashcards to strengthen speed and recall.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Review Past Telangana SSC-to-MPC Bridge Topics",
+              "detail": "Strengthen algebra and coordinate geometry basics needed for Intermediate first-year calculus.",
+              "default_minutes": 60
+            }
+          ]
+        },
+        {
+          "id": "mpc-entrance-exam",
+          "title": "TG EAPCET & JEE Main Sprint + Counselling",
+          "stage": "Entrance & Admission (Year 2 End)",
+          "block": "Opportunities",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Take Full-Length TG EAPCET Mock Tests",
+              "detail": "Simulate the 3-hour computer-based test and review every skipped or guessed question.",
+              "default_minutes": 180
+            },
+            {
+              "title": "Audit Weak Chapters Across MPC",
+              "detail": "Spend focused revision blocks on the bottom 3 scoring topics identified from mock scores.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Research Telangana College Cutoffs & Fees",
+              "detail": "List top 15 government, university, and autonomous CSE colleges with convener-quota cutoffs.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Organise Certificates for Web Counselling",
+              "detail": "Verify SSC memo, caste/income certificates, study certificates, and rank card checklists.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Practise Speed Math & Elimination Tricks",
+              "detail": "Drill unit checks and graph inspection techniques to improve accuracy without negative marks.",
+              "default_minutes": 60
+            }
+          ]
+        },
+        {
+          "id": "mpc-btech-core",
+          "title": "B.Tech CSE Core & Coding Projects",
+          "stage": "Undergraduate Years 1-2",
+          "block": "Build & showcase",
+          "typical_duration_weeks": 104,
+          "task_templates": [
+            {
+              "title": "Build Data Structures & Algorithms Habit",
+              "detail": "Solve 4 array, string, tree, or graph problems and trace time/space complexity cleanly.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Ship a Small Web or CLI Project",
+              "detail": "Implement one feature for a personal project, write unit tests, and push clean commits to Git.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Study CS Core Systems",
+              "detail": "Review Operating Systems, DBMS SQL queries, or Computer Networks diagrams with hands-on labs.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Write Clear Project README Notes",
+              "detail": "Document problem statement, setup steps, and architecture choices in plain technical English.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Participate in College Coding Contests",
+              "detail": "Join a weekly campus or online timed coding round and upsolve one unsolved problem afterward.",
+              "default_minutes": 90
+            }
+          ]
+        },
+        {
+          "id": "mpc-internships-profile",
+          "title": "Internships, Hackathons & Portfolio",
+          "stage": "Undergraduate Year 3",
+          "block": "Professional identity",
+          "typical_duration_weeks": 52,
+          "task_templates": [
+            {
+              "title": "Polish Portfolio & GitHub Showcase",
+              "detail": "Pin 2 working projects with live demos, screenshots, and quantified test coverage.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Apply to Summer Software Internships",
+              "detail": "Shortlist 5 Hyderabad/remote engineering internships and tailor your project summary.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Build an End-to-End Team Prototype",
+              "detail": "Collaborate in a hackathon or mini-project sprint to practise API integration and demos.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Practise Peer Mock Technical Interviews",
+              "detail": "Walk through code solutions aloud while explaining edge cases and trade-offs clearly.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Attend Local Tech Meetups or Workshops",
+              "detail": "Summarise takeaways from a developer talk in Hyderabad or online engineering community.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "mpc-placements",
+          "title": "Final-Year Placements & First Software Role",
+          "stage": "Undergraduate Year 4",
+          "block": "Jobs",
+          "typical_duration_weeks": 52,
+          "task_templates": [
+            {
+              "title": "Run Company-Specific Coding Drills",
+              "detail": "Practise medium DSA and SQL questions tailored to campus placement assessment patterns.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Review Core CS Interview Questions",
+              "detail": "Prepare concise 2-minute explanations for OOP, indexing, HTTP, and your capstone project.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Track Campus & Off-Campus Applications",
+              "detail": "Apply to verified graduate trainee roles and record follow-up dates in a tracker.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Complete Capstone Project Documentation",
+              "detail": "Finalise architecture slides, test reports, and deployment verification for viva defence.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Practise Behavioural HR Scenarios",
+              "detail": "Draft clear STAR stories covering teamwork, debugging failures, and learning quickly.",
+              "default_minutes": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polytechnic-ecet",
+      "title": "Polytechnic Diploma -> TG ECET / Tech Job",
+      "stream": "Diploma in Computer Engineering (Earn-Early Option)",
+      "duration_years": 3.0,
+      "cost_band": "low",
+      "exams": ["TG POLYCET", "TG ECET"],
+      "riasec_weights": {
+        "R": 0.90,
+        "I": 0.75,
+        "A": 0.25,
+        "S": 0.30,
+        "E": 0.35,
+        "C": 0.60
+      },
+      "min_budget": "low",
+      "first_jobs": [
+        "Junior Software Engineer",
+        "Hardware & Network Technician",
+        "Technical Support Engineer"
+      ],
+      "skills": [
+        "Computer Fundamentals",
+        "Hardware Troubleshooting",
+        "Python Basics",
+        "Problem Solving",
+        "Networking Basics",
+        "Mathematics",
+        "Technical Documentation",
+        "Communication"
+      ],
+      "fallback_why": "Matches your hands-on technical interest with a low-cost Telangana Polytechnic diploma that lets you earn after 3 years or enter B.Tech via TG ECET.",
+      "honest_risk": "Diploma roles start at junior pay unless you either upskill on the job or clear TG ECET for B.Tech lateral entry.",
+      "milestones": [
+        {
+          "id": "poly-polycet-prep",
+          "title": "TG POLYCET Prep & Polytechnic Admission",
+          "stage": "Post-SSC Entry (Months 1-6)",
+          "block": "Opportunities",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Solve Class 10 Maths, Physics & Chemistry Sets",
+              "detail": "Complete 40 TG POLYCET objective questions daily from SSC syllabus chapters.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Compare Telangana Govt Polytechnic Branches",
+              "detail": "Review Computer Engineering and ECE seats at Masab Tank and district govt polytechnics.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Take Timed POLYCET Practice Papers",
+              "detail": "Practise OMR bubbling speed and accuracy across the 120-question exam pattern.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Prepare Admission & Scholarship Documents",
+              "detail": "Check TS ePass fee reimbursement rules, SSC hall ticket, and residence certificates.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Explore Basic Linux & PC Hardware",
+              "detail": "Learn computer parts, OS installation concepts, and basic terminal navigation.",
+              "default_minutes": 60
+            }
+          ]
+        },
+        {
+          "id": "poly-diploma-core",
+          "title": "Diploma Core Labs: C, Python & Hardware",
+          "stage": "Diploma Years 1-2",
+          "block": "Learn",
+          "typical_duration_weeks": 78,
+          "task_templates": [
+            {
+              "title": "Complete Weekly Programming Lab Exercises",
+              "detail": "Code C and Python lab assignments cleanly and test edge cases independently.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Practise PC Assembly & Network Cabling",
+              "detail": "Document hardware diagnostics, IP subnetting, and router setup steps in a lab log.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Keep Engineering Mathematics Strong",
+              "detail": "Solve diploma maths problems weekly so both semester GPA and future ECET prep stay easy.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Build Micro-Utilities with Python or Shell",
+              "detail": "Write small scripts to automate file sorting, backups, or simple local diagnostics.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Maintain Neat Practical Lab Records",
+              "detail": "Write clear circuit, flowchart, and test-output explanations for SBTET lab evaluations.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "poly-industrial-training",
+          "title": "Industrial Training & Working Prototypes",
+          "stage": "Diploma Year 3",
+          "block": "Build & showcase",
+          "typical_duration_weeks": 32,
+          "task_templates": [
+            {
+              "title": "Build Final-Year Hardware/Software Project",
+              "detail": "Create a working IoT sensor monitor or local web app with a clear setup guide.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Complete 6-Month Industrial Training Log",
+              "detail": "Record daily shop-floor or IT support tasks, tools used, and troubleshooting steps.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Create a GitHub & Project Demo Folder",
+              "detail": "Upload code, wiring diagrams, and short test videos to show recruiters real skills.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise Basic SQL & Web Troubleshooting",
+              "detail": "Test local database queries and HTTP status debugging for junior tech interviews.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Draft Technical Incident Summaries",
+              "detail": "Practise writing clear 5-line bug or hardware fault reports for team handoffs.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "poly-earn-or-ecet",
+          "title": "Earn-Early Job Readiness or TG ECET Prep",
+          "stage": "Year 3 Exit Decision",
+          "block": "Professional identity",
+          "typical_duration_weeks": 20,
+          "task_templates": [
+            {
+              "title": "Decide Earn-Now vs B.Tech Lateral Entry",
+              "detail": "Compare apprentice/junior offers against TG ECET rank targets and family finances.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Drill TG ECET Maths & Core CSE Papers",
+              "detail": "Solve previous Telangana ECET papers to target top lateral-entry B.Tech seats.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Practise Hands-On Support & Coding Tasks",
+              "detail": "Simulate troubleshooting a broken LAN connection or debugging a Python API script.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Prepare Diploma Project Presentation",
+              "detail": "Rehearse explaining your project architecture and your exact contribution in 3 minutes.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Collect Training & Bonafide Certificates",
+              "detail": "Verify SBTET consolidated marks memos and industrial training completion letters.",
+              "default_minutes": 30
+            }
+          ]
+        },
+        {
+          "id": "poly-career-launch",
+          "title": "Junior Engineer Placement / ECET B.Tech Bridge",
+          "stage": "Year 3+ Launch",
+          "block": "Jobs",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Apply to Diploma Apprentice & Junior Roles",
+              "detail": "Submit applications to NATS/NAPS tech roles and Telangana IT hardware/support openings.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Prepare for Technical Trade & Coding Rounds",
+              "detail": "Revise OS basics, networking ports, C pointers, and Python collections.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Complete ECET Web Counselling (If Continuing)",
+              "detail": "Lock B.Tech 2nd-year lateral-entry college preferences based on branch and fee support.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Plan Part-Time Upskilling Roadmap",
+              "detail": "Pick one cloud, Linux, or backend certificate to boost earnings in year one of work.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Rehearse Practical Interview Scenarios",
+              "detail": "Practise clear answers about teamwork, tool safety, and debugging under pressure.",
+              "default_minutes": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bipc-health",
+      "title": "Intermediate BiPC -> MBBS / B.Pharm & Allied Health",
+      "stream": "Intermediate (BiPC) & Healthcare",
+      "duration_years": 6.5,
+      "cost_band": "high",
+      "exams": ["NEET-UG", "TG EAPCET (Agriculture & Pharmacy)"],
+      "riasec_weights": {
+        "R": 0.45,
+        "I": 0.90,
+        "A": 0.20,
+        "S": 0.95,
+        "E": 0.30,
+        "C": 0.55
+      },
+      "min_budget": "medium",
+      "first_jobs": [
+        "Junior Doctor (MBBS Intern/Resident)",
+        "Clinical Pharmacist",
+        "Medical Lab Technologist"
+      ],
+      "skills": [
+        "Biology & Human Anatomy",
+        "Chemistry & Lab Safety",
+        "Scientific Inquiry",
+        "Patient Communication",
+        "Data Literacy",
+        "Problem Solving",
+        "Safety & Compliance",
+        "Communication"
+      ],
+      "fallback_why": "Aligns with your strong scientific curiosity and desire to help people through healthcare, covering MBBS via NEET-UG and pharmacy/allied paths via TG EAPCET.",
+      "honest_risk": "NEET-UG medical seats are fiercely competitive and MBBS takes 5.5 years after Intermediate; private medical fees can be very high.",
+      "milestones": [
+        {
+          "id": "bipc-inter-ncert",
+          "title": "Class 11-12 BiPC & NCERT Mastery",
+          "stage": "Intermediate (Years 1-2)",
+          "block": "Learn",
+          "typical_duration_weeks": 78,
+          "task_templates": [
+            {
+              "title": "Read NCERT Biology Line by Line",
+              "detail": "Annotate diagrams and flowcharts in Botany and Zoology chapters with active recall notes.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Practise Physics & Chemistry Numericals",
+              "detail": "Solve 25 Organic Chemistry and Physics problem sets weekly to avoid Biology-only imbalance.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Complete TS BIE Practical Lab Records",
+              "detail": "Document slide observations, titrations, and specimen notes neatly for board practicals.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Create Flashcards for Terminology & Enzymes",
+              "detail": "Review 30 biological cycles, hormones, and chemical reactions using spaced repetition.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Analyse Weekly Chapter Test Mistakes",
+              "detail": "Tag missed questions as concept gaps, misreads, or calculation slips for targeted revision.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "bipc-neet-eapcet",
+          "title": "NEET-UG & TG EAPCET Counselling Sprint",
+          "stage": "Entrance & Admission (Year 2 End)",
+          "block": "Opportunities",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Take Full 200-Minute NEET Mock Exams",
+              "detail": "Practise stamina and OMR accuracy across 180 scored questions from NCERT syllabus.",
+              "default_minutes": 180
+            },
+            {
+              "title": "Write TG EAPCET (BiPC) Backup Mock Tests",
+              "detail": "Keep B.Pharm, Pharm.D, and Allied Health Sciences options open alongside NEET-UG.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Compare KNRUHS & Pharmacy Cutoffs",
+              "detail": "Research Telangana convener-quota MBBS, BDS, B.Pharm, and B.Sc Nursing seat matrices.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Organise Medical Counselling Verification Files",
+              "detail": "Prepare NEET scorecard, local-status certificates, and TS Intermediate memos.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Review High-Yield NCERT Exceptions",
+              "detail": "Consolidate tables, scientific names, and human physiology values before exam week.",
+              "default_minutes": 60
+            }
+          ]
+        },
+        {
+          "id": "bipc-preclinical",
+          "title": "Pre-Clinical / Pharmacy Lab Foundations",
+          "stage": "Degree Years 1-2",
+          "block": "Build & showcase",
+          "typical_duration_weeks": 104,
+          "task_templates": [
+            {
+              "title": "Master Anatomy, Physiology & Biochemistry",
+              "detail": "Connect organ systems to clinical symptoms or drug mechanisms using case notes.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Practise Accurate Lab & Assay Documentation",
+              "detail": "Record observations, sterile technique steps, and dosage calculations cleanly.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Read One Introductory Clinical Case Weekly",
+              "detail": "Summarise patient history, vitals, and lab findings to build diagnostic reasoning.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Learn Healthcare Data & Biostatistics Basics",
+              "detail": "Interpret sensitivity, specificity, and simple clinical trial charts accurately.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise Empathetic Patient Explanation",
+              "detail": "Translate one medical condition or prescription schedule into clear Telugu/English terms.",
+              "default_minutes": 30
+            }
+          ]
+        },
+        {
+          "id": "bipc-clinical-postings",
+          "title": "Clinical Postings / Hospital Rotations",
+          "stage": "Degree Years 3-4",
+          "block": "Professional identity",
+          "typical_duration_weeks": 78,
+          "task_templates": [
+            {
+              "title": "Maintain Clinical Case Logbook",
+              "detail": "Write structured SOAP notes for ward cases or pharmacy/lab rotations observed.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Review Pharmacology & Safety Protocols",
+              "detail": "Cross-check drug interactions, contraindications, and biomedical waste standards.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Participate in Community Health Camps",
+              "detail": "Assist in screening vitals and delivering preventive health awareness clearly.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Present a Short Seminar or Case Review",
+              "detail": "Prepare a 5-slide clinical or pharmaceutical case summary for faculty feedback.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Observe Diagnostic Lab Workflows",
+              "detail": "Shadow pathology, microbiology, or quality-control workflows to see team roles.",
+              "default_minutes": 60
+            }
+          ]
+        },
+        {
+          "id": "bipc-internship-practice",
+          "title": "Compulsory Internship & Early Clinical Role",
+          "stage": "Final Year & Launch",
+          "block": "Jobs",
+          "typical_duration_weeks": 52,
+          "task_templates": [
+            {
+              "title": "Complete Supervised Ward / Pharmacy Shifts",
+              "detail": "Follow standard operating procedures for patient triage, dispensing, or lab testing.",
+              "default_minutes": 180
+            },
+            {
+              "title": "Prepare for Licensing / PG / Job Interviews",
+              "detail": "Revise clinical protocols, emergency guidelines, and core diagnostic checklists.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Register with State Medical or Pharmacy Council",
+              "detail": "Verify internship completion certificates and statutory registration requirements.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Apply to Hospital, Clinic & Pharma Roles",
+              "detail": "Shortlist Telangana public health centres, hospitals, or QA/clinical research openings.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Reflect on Patient Safety & Ethics Cases",
+              "detail": "Review consent, confidentiality, and handoff checklists used in hospital teams.",
+              "default_minutes": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mec-commerce-ca",
+      "title": "Intermediate MEC/CEC -> B.Com + CA / Finance",
+      "stream": "Commerce, Accounting & Finance",
+      "duration_years": 5.0,
+      "cost_band": "low",
+      "exams": ["CA Foundation", "CA Intermediate", "TG DOST B.Com"],
+      "riasec_weights": {
+        "R": 0.20,
+        "I": 0.55,
+        "A": 0.20,
+        "S": 0.45,
+        "E": 0.85,
+        "C": 0.95
+      },
+      "min_budget": "low",
+      "first_jobs": [
+        "Junior Accountant",
+        "Chartered Accountant (Practice/Corporate)",
+        "Financial & Tax Analyst"
+      ],
+      "skills": [
+        "Financial Accounting",
+        "Quantitative Reasoning",
+        "Data Literacy",
+        "Spreadsheets & Excel",
+        "Taxation & Audit",
+        "Business Law",
+        "Communication",
+        "Problem Solving"
+      ],
+      "fallback_why": "Ideal for structured, numbers-driven and business-oriented thinkers, combining affordable MEC/B.Com study in Telangana with Chartered Accountancy or finance roles.",
+      "honest_risk": "CA Intermediate and Final pass rates are low and require disciplined multi-year self-study alongside articleship.",
+      "milestones": [
+        {
+          "id": "mec-inter-foundation",
+          "title": "Intermediate MEC/CEC & CA Foundation Prep",
+          "stage": "Intermediate (Years 1-2)",
+          "block": "Learn",
+          "typical_duration_weeks": 78,
+          "task_templates": [
+            {
+              "title": "Practise Double-Entry Accounting Problems",
+              "detail": "Solve journal, ledger, trial balance, and final accounts adjustments accurately.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Build Business Economics & Law Notes",
+              "detail": "Summarise Indian Contract Act sections and demand-supply concepts in crisp bullet points.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Drill Quantitative Aptitude & Statistics",
+              "detail": "Practise ratio, time value of money, and probability problems without calculator errors.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Learn Spreadsheet Formulas Early",
+              "detail": "Build a simple monthly household or club budget sheet using SUMIF, VLOOKUP, and charts.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Attempt CA Foundation Mock Papers",
+              "detail": "Take a timed paper from ICAI study material and audit presentation and working notes.",
+              "default_minutes": 120
+            }
+          ]
+        },
+        {
+          "id": "mec-bcom-ca-inter",
+          "title": "TG DOST B.Com + CA Intermediate Groups",
+          "stage": "Undergraduate Years 1-2",
+          "block": "Opportunities",
+          "typical_duration_weeks": 78,
+          "task_templates": [
+            {
+              "title": "Apply via TG DOST & Register with ICAI",
+              "detail": "Complete Telangana degree admission choices and track ICAI exam registration deadlines.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Master Corporate Accounting & Costing",
+              "detail": "Work through ICAI module illustrations on company accounts, costing, and cash flows.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Study Direct Tax & GST Rules",
+              "detail": "Solve practical tax computation problems using current assessment-year slabs and GST rules.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Practise Financial Statement Analysis",
+              "detail": "Read one Indian listed company annual report and compute liquidity and margin ratios.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Complete ICAI IT & Soft Skills Training",
+              "detail": "Practise Excel pivot tables, accounting software basics, and crisp business writing.",
+              "default_minutes": 60
+            }
+          ]
+        },
+        {
+          "id": "mec-finance-projects",
+          "title": "Financial Modelling & Tally/ERP Portfolio",
+          "stage": "Undergraduate Year 2-3",
+          "block": "Build & showcase",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Build a 3-Statement Excel Model",
+              "detail": "Link income statement, balance sheet, and cash flow forecast for a sample small business.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Practise Voucher Entry & GST Returns",
+              "detail": "Simulate sales, purchase, and TDS entries in Tally or open-source accounting ledgers.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Audit a Sample Ledger for Discrepancies",
+              "detail": "Perform bank reconciliation and spot missing invoices or classification errors.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Summarise Audit Findings Clearly",
+              "detail": "Write a 1-page management summary explaining variances in plain business language.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Track Union Budget & RBI Policy Highlights",
+              "detail": "Note 3 policy updates each week that affect MSMEs, tax compliance, or interest rates.",
+              "default_minutes": 30
+            }
+          ]
+        },
+        {
+          "id": "mec-articleship",
+          "title": "CA Articleship / Finance Internship",
+          "stage": "Practical Training (Years 3-5)",
+          "block": "Professional identity",
+          "typical_duration_weeks": 104,
+          "task_templates": [
+            {
+              "title": "Prepare Audit Working Papers",
+              "detail": "Document vouching, verification, and statutory compliance checklists cleanly for seniors.",
+              "default_minutes": 120
+            },
+            {
+              "title": "File Practice GST & Income Tax Computations",
+              "detail": "Cross-check Form 26AS/AIS reconciliations and monthly return schedules accurately.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Balance Articleship Hours with Final Study",
+              "detail": "Stick to a fixed morning/evening study block for Financial Reporting and Audit.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Practise Client Communication Etiquette",
+              "detail": "Draft polite document-request emails and explain compliance deadlines clearly.",
+              "default_minutes": 30
+            },
+            {
+              "title": "Network with Hyderabad CA & Finance Alumni",
+              "detail": "Attend an ICAI student seminar or local finance workshop to learn industry paths.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "mec-ca-final-jobs",
+          "title": "CA Final / Corporate Finance Placement",
+          "stage": "Year 5 & Launch",
+          "block": "Jobs",
+          "typical_duration_weeks": 52,
+          "task_templates": [
+            {
+              "title": "Attempt Timed CA Final / Analyst Mock Tests",
+              "detail": "Practise case-study integrated questions under strict 3-hour exam conditions.",
+              "default_minutes": 180
+            },
+            {
+              "title": "Review Ind AS & Direct Tax Amendments",
+              "detail": "Update summary charts for latest accounting standards and judicial case laws.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Apply to Audit Firms & Corporate Finance Roles",
+              "detail": "Shortlist Big-4, mid-size CA firms, and Hyderabad corporate FP&A openings.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise Technical Finance Interviews",
+              "detail": "Explain working capital, deferred tax, and valuation multiples with concrete examples.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Evaluate Practice vs Corporate Offers",
+              "detail": "Compare compensation, learning curve, and long-term career progression objectively.",
+              "default_minutes": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-bdes",
+      "title": "Intermediate (Any Stream) -> B.Des (UI/UX & Product)",
+      "stream": "Design, Visual Communication & UX",
+      "duration_years": 6.0,
+      "cost_band": "medium",
+      "exams": ["UCEED", "NID DAT", "NIFT"],
+      "riasec_weights": {
+        "R": 0.45,
+        "I": 0.55,
+        "A": 0.95,
+        "S": 0.50,
+        "E": 0.60,
+        "C": 0.30
+      },
+      "min_budget": "medium",
+      "first_jobs": [
+        "UI/UX Designer",
+        "Product Designer",
+        "Visual Communication Designer"
+      ],
+      "skills": [
+        "Visual Communication",
+        "User Research",
+        "UI Prototyping",
+        "Design Thinking",
+        "Drawing & Observation",
+        "Problem Solving",
+        "Technical Documentation",
+        "Communication"
+      ],
+      "fallback_why": "Matches your creative and visual problem-solving strengths, leading from any Intermediate stream to B.Des via UCEED, NID DAT, or NIFT.",
+      "honest_risk": "Top public seats (IITs/NID) have tiny intake and require building a strong drawing and design-thinking portfolio early.",
+      "milestones": [
+        {
+          "id": "des-inter-sketching",
+          "title": "Intermediate + Visual Thinking & Sketching",
+          "stage": "Intermediate (Years 1-2)",
+          "block": "Learn",
+          "typical_duration_weeks": 78,
+          "task_templates": [
+            {
+              "title": "Keep a Daily Observational Sketchbook",
+              "detail": "Draw everyday Telangana objects, street scenes, and human postures using perspective.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise Spatial & Visual Reasoning Puzzles",
+              "detail": "Solve UCEED Part-A mental rotation, pattern folding, and visual counting exercises.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Redesign One Everyday Problem Weekly",
+              "detail": "Spot a usability flaw (bus ticket, school notice, water tap) and sketch 3 improvements.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Learn Typography & Colour Contrast Basics",
+              "detail": "Create clean poster layouts checking hierarchy, alignment, and accessible text contrast.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Keep Intermediate Board Studies Steady",
+              "detail": "Maintain strong scores across your chosen Intermediate subjects alongside portfolio prep.",
+              "default_minutes": 90
+            }
+          ]
+        },
+        {
+          "id": "des-uceed-nid",
+          "title": "UCEED, NID DAT & NIFT Entrance Sprint",
+          "stage": "Entrance & Portfolio (Year 2 End)",
+          "block": "Opportunities",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Solve Timed UCEED & NID Past Papers",
+              "detail": "Complete Part-A objective reasoning and Part-B timed design drawing prompts.",
+              "default_minutes": 150
+            },
+            {
+              "title": "Practise Rapid Storyboarding & Ideation",
+              "detail": "Illustrate a 4-frame user scenario showing problem, action, and solution clearly in 25 mins.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Build a Tactile Studio Test Kit",
+              "detail": "Practise 3D paper, clay, and wire model prototyping for NID DAT Mains / NIFT situation tests.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Curate Your Best 8 Process Sketches",
+              "detail": "Organise your sketchbook pages showing rough iterations, not just final polished drawings.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Research IIT, NID & Telangana Design Colleges",
+              "detail": "Compare B.Des seats, fee structures, and JNAFAU / private design backup options.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "des-bdes-studio",
+          "title": "B.Des Studio Foundations & UI Prototyping",
+          "stage": "Undergraduate Years 1-2",
+          "block": "Build & showcase",
+          "typical_duration_weeks": 104,
+          "task_templates": [
+            {
+              "title": "Conduct Short User Interviews",
+              "detail": "Talk to 3 real users about how they complete a daily task and map their pain points.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Wireframe & Prototype a Mobile Flow",
+              "detail": "Design 5 connected screens in a vector/UI tool with clear labels and error states.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Test Accessibility & Contrast on Screens",
+              "detail": "Verify readable font sizes, keyboard tab order, and >=4.5:1 colour contrast.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Run a 15-Minute Usability Critique",
+              "detail": "Watch a peer try your prototype without hints and log where they hesitate.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Document One Design Decision Brief",
+              "detail": "Write why you rejected two alternatives and what user insight shaped the final layout.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "des-internships-case",
+          "title": "Case Studies, Design Internships & Critique",
+          "stage": "Undergraduate Year 3",
+          "block": "Professional identity",
+          "typical_duration_weeks": 52,
+          "task_templates": [
+            {
+              "title": "Publish 2 End-to-End UX Case Studies",
+              "detail": "Structure each case study around problem, research, iterations, usability test, and impact.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Apply to Product & UX Design Internships",
+              "detail": "Shortlist 5 startup or design-studio internships and share a tailored portfolio PDF.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Build a Reusable Component Library",
+              "detail": "Standardise buttons, inputs, spacing tokens, and accessible states in a mini design system.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Learn Basic HTML/CSS Handoff Fluency",
+              "detail": "Inspect responsive grid breakpoints so your designs translate smoothly for developers.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Present Work in Peer Design Critiques",
+              "detail": "Practise receiving feedback constructively and defending user-centred trade-offs.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "des-graduation-jobs",
+          "title": "Graduation Project & Product Designer Roles",
+          "stage": "Undergraduate Year 4",
+          "block": "Jobs",
+          "typical_duration_weeks": 52,
+          "task_templates": [
+            {
+              "title": "Execute Industry-Sponsored Capstone",
+              "detail": "Deliver user research, high-fidelity prototype, and measurable validation metrics.",
+              "default_minutes": 150
+            },
+            {
+              "title": "Rehearse 15-Minute Portfolio Walkthroughs",
+              "detail": "Tell a crisp story of one challenging project constraint and how you solved it.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise Whiteboard Design Challenges",
+              "detail": "Structure a 30-minute product critique or new-feature exercise with user goals first.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Apply to Junior UI/UX & Product Roles",
+              "detail": "Target Hyderabad product companies, SaaS teams, and digital consultancies.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Polish Accessibility & Handoff Specs",
+              "detail": "Verify alt text, focus indicators, and component redlines across portfolio screens.",
+              "default_minutes": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iti-apprentice",
+      "title": "ITI Trade (Electrician / COPA) -> NAPS Apprenticeship",
+      "stream": "Vocational Trade & Skilled Apprenticeship (Fastest to Earn)",
+      "duration_years": 2.0,
+      "cost_band": "low",
+      "exams": ["TS ITI Admission Merit", "NCVT AITT", "NAPS Apprenticeship"],
+      "riasec_weights": {
+        "R": 0.95,
+        "I": 0.45,
+        "A": 0.20,
+        "S": 0.35,
+        "E": 0.30,
+        "C": 0.65
+      },
+      "min_budget": "low",
+      "first_jobs": [
+        "Industrial Electrician",
+        "Computer Operator / IT Support Technician",
+        "Maintenance Technician"
+      ],
+      "skills": [
+        "Trade Workshop Practice",
+        "Electrical & Safety Compliance",
+        "Hardware Troubleshooting",
+        "Computer Fundamentals",
+        "Safety & Compliance",
+        "Technical Documentation",
+        "Problem Solving",
+        "Communication"
+      ],
+      "fallback_why": "Fastest and lowest-cost route to earning after Class 10, building practical Telangana ITI trade skills and paid NAPS apprenticeship experience in 2 years.",
+      "honest_risk": "Starting wages can plateau without supervisory certification, multi-skilling, or later lateral Diploma entry.",
+      "milestones": [
+        {
+          "id": "iti-admission-trade",
+          "title": "TS ITI Admission & Workshop Safety",
+          "stage": "Post-SSC Entry (Months 1-6)",
+          "block": "Opportunities",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Apply via Telangana ITI Portal",
+              "detail": "Shortlist nearby Govt ITIs and trades (Electrician 2y or COPA 1y) with strong lab facilities.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Learn PPE & Electrical Safety Rules",
+              "detail": "Memorise earthing, lockout-tagout, fire classes, and first-aid workshop checklists.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Identify Core Hand Tools & Multimeters",
+              "detail": "Practise safe handling, calibration checks, and voltage/resistance measurement steps.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise Trade Mathematics & Units",
+              "detail": "Drill Ohm's law, ratios, unit conversions, and wire gauge calculations cleanly.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Organise SSC & Scholarship Documents",
+              "detail": "Keep SSC memo, Aadhaar, bank passbook, and caste/income certificates ready for NAPS.",
+              "default_minutes": 30
+            }
+          ]
+        },
+        {
+          "id": "iti-core-practical",
+          "title": "ITI Core Trade Practicals & Theory",
+          "stage": "ITI Training (Year 1)",
+          "block": "Learn",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Complete Workshop Wiring / COPA Labs",
+              "detail": "Execute weekly circuit wiring, motor starter, or PC troubleshooting jobs per NCVT syllabus.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Read Blueprints & Circuit Diagrams",
+              "detail": "Trace schematic symbols and single-line distribution diagrams accurately before wiring.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise NIMI CBT Mock Questions",
+              "detail": "Solve 30 Bharat Skills objective questions from Trade Theory and Employability Skills.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Log Fault-Finding Steps in Trade Diary",
+              "detail": "Record root causes and repair steps for every lab fault tested during the week.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Build Basic Digital & Spreadsheet Literacy",
+              "detail": "Record inventory lists, tool logs, and maintenance checklists in a clean spreadsheet.",
+              "default_minutes": 45
+            }
+          ]
+        },
+        {
+          "id": "iti-skill-projects",
+          "title": "Hands-On Trade Jobs & AITT Exam Prep",
+          "stage": "ITI Completion (Year 1-2)",
+          "block": "Build & showcase",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Build a Demonstrable Trade Mini-Setup",
+              "detail": "Assemble a test board with MCB/RCCB protection or configure a dual-boot workstation cleanly.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Take Full NCVT AITT Practical Mock Tests",
+              "detail": "Complete timed practical wiring or system-setup jobs following neatness and safety rubrics.",
+              "default_minutes": 120
+            },
+            {
+              "title": "Document 3 Completed Workshop Jobs",
+              "detail": "Keep photos, circuit diagrams, and test readings in a neat work portfolio folder.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Practise Employability & Spoken Workplace Skills",
+              "detail": "Rehearse reporting a machine fault clearly in English and Telugu/Hindi to a supervisor.",
+              "default_minutes": 30
+            },
+            {
+              "title": "Check Lateral Polytechnic Entry Rules",
+              "detail": "Note eligibility to join 2nd-year Polytechnic later if you want to upgrade to Diploma.",
+              "default_minutes": 30
+            }
+          ]
+        },
+        {
+          "id": "iti-naps-apprenticeship",
+          "title": "Paid NAPS Apprenticeship Placement",
+          "stage": "Apprenticeship (Year 2)",
+          "block": "Professional identity",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Complete Apprenticeship India (NAPS) Profile",
+              "detail": "Verify Aadhaar e-KYC, NCVT ITI marks, and trade preferences on the official NAPS portal.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Apply to Telangana PSU & Factory Apprenticeships",
+              "detail": "Track openings at TGNPDCL/TGSPDCL, BHEL Hyderabad, ECIL, Metro Rail, and MSMEs.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Follow Preventive Maintenance Schedules",
+              "detail": "Complete daily equipment inspection checklists and log readings without shortcuts.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Practise Safe Shift Handover Notes",
+              "detail": "Write crisp shift logs noting completed repairs, pending spares, and safety flags.",
+              "default_minutes": 30
+            },
+            {
+              "title": "Learn Energy Efficiency & Solar Basics",
+              "detail": "Study inverter wiring, power factor basics, or EV/solar maintenance add-on modules.",
+              "default_minutes": 60
+            }
+          ]
+        },
+        {
+          "id": "iti-technician-job",
+          "title": "Certified Technician Role & Growth Plan",
+          "stage": "Year 2+ Employment",
+          "block": "Jobs",
+          "typical_duration_weeks": 26,
+          "task_templates": [
+            {
+              "title": "Obtain Wireman Permit / Apprenticeship Certificate",
+              "detail": "Complete NAC assessment and collect Telangana electrical licensing paperwork where applicable.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Apply to Full-Time Technician Openings",
+              "detail": "Target manufacturing plants, facility operations, solar installers, or IT support teams.",
+              "default_minutes": 60
+            },
+            {
+              "title": "Practise Practical Trade Trade-Tests",
+              "detail": "Review troubleshooting drills for relays, transformers, or LAN/hardware diagnostics.",
+              "default_minutes": 90
+            },
+            {
+              "title": "Set a 12-Month Earnings & Upskilling Goal",
+              "detail": "Choose one specialisation (PLC, solar PV, or Polytechnic lateral entry) to raise pay.",
+              "default_minutes": 45
+            },
+            {
+              "title": "Track Pay Slips & PF/ESIC Benefits",
+              "detail": "Verify formal employment onboarding, safety gear issuance, and statutory benefits.",
+              "default_minutes": 30
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
