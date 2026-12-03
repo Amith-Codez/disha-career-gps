@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Disha — Personal AI career GPS for Class 10 students in Telangana. Compare pathways, follow weekly steps, and recalculate when life changes.">
+<title>Disha — Career GPS</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+<div class="container header-inner">
+<div class="brand">
+<span class="brand-mark" aria-hidden="true">D</span>
+<div><span class="brand-name">Disha</span><span class="brand-tag">Career GPS · Telangana Class 10</span></div>
+</div>
+<nav class="stepper" aria-label="Journey steps">
+<ol class="stepper-list">
+<li><button type="button" class="step-pill" data-step-nav="discover" aria-current="step"><span class="step-num" aria-hidden="true">01</span><span>Discover</span></button></li>
+<li><button type="button" class="step-pill" data-step-nav="compare" disabled><span class="step-num" aria-hidden="true">02</span><span>Compare</span></button></li>
+<li><button type="button" class="step-pill" data-step-nav="route" disabled><span class="step-num" aria-hidden="true">03</span><span>Route</span></button></li>
+<li><button type="button" class="step-pill" data-step-nav="week" disabled><span class="step-num" aria-hidden="true">04</span><span>This week</span></button></li>
+</ol>
+</nav>
+<div class="header-actions">
+<span id="ai-status-pill" class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="ai-status-text">Checking guide…</span></span>
+<button type="button" id="theme-toggle" class="btn btn-ghost btn-sm" aria-pressed="false">Theme: System</button>
+</div>
+</div>
+</header>
+<main id="main-content" class="main-content">
+<section class="band band-terracotta hero" aria-labelledby="hero-title">
+<div class="container">
+<p class="act-label">CAREER GPS · TELANGANA CLASS 10 · BLOCKS 01, 02 &amp; 08</p>
+<h1 id="hero-title" class="display-title">From <em>confused</em> to clear.</h1>
+<p class="hero-subtitle">Compare real Telangana streams after Class 10, choose a route you own, and follow a weekly plan that recalculates when life changes.</p>
+<div class="hero-actions">
+<button type="button" id="hero-cta" class="btn btn-mustard">Find my route</button>
+<span class="chip chip-hero">6 real routes</span>
+<span class="chip chip-hero">Weekly plan</span>
+<span class="chip chip-hero">Recalculates on check-in</span>
+</div>
+</div>
+</section>
+<div id="live-status" class="live-banner" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+<section id="step-discover" class="band band-page step-panel" aria-labelledby="heading-discover">
+<div class="container">
+<div class="section-head">
+<p class="act-label">ACT 01 · DISCOVER</p>
+<h2 id="heading-discover" class="display-title section-title" tabindex="-1">Discover what <em>fits</em> you.</h2>
+<p class="section-sub">Rate 10 everyday activities from 1 (not me) to 5 (love it), then add your practical constraints.</p>
+</div>
+<form id="discover-form" class="card form-card" novalidate>
+<div class="field-group">
+<label for="student-name" class="field-label">Your first name (optional)</label>
+<input id="student-name" name="name" type="text" maxlength="60" autocomplete="given-name" placeholder="e.g. Aarav or Divya">
+</div>
+<div id="quiz-questions" class="quiz-grid"></div>
+<div class="constraints-grid">
+<fieldset class="fieldset-card"><legend class="field-label">Family budget comfort</legend><div id="budget-options" class="radio-row"></div></fieldset>
+<div class="fieldset-card">
+<label for="years-input" class="field-label">Max years of study before earning (2–7)</label>
+<p id="years-hint" class="field-hint">Includes Intermediate / Diploma plus degree or trade training.</p>
+<input id="years-input" name="years_before_earning" type="number" min="2" max="7" value="6" aria-describedby="years-hint" required>
+</div>
+<fieldset class="fieldset-card"><legend class="field-label">Willing to move to another city?</legend><div id="relocate-options" class="radio-row"></div></fieldset>
+</div>
+<p id="discover-error" class="form-error" role="alert" hidden></p>
+<div class="form-footer"><button type="submit" id="submit-discover" class="btn btn-terracotta">See my top 3 routes</button></div>
+</form>
+</div>
+</section>
+<section id="step-compare" class="band band-forest step-panel" aria-labelledby="heading-compare" hidden>
+<div class="container">
+<div class="section-head">
+<p class="act-label">ACT 02 · COMPARE</p>
+<h2 id="heading-compare" class="display-title section-title" tabindex="-1">Compare your <em>top</em> routes.</h2>
+<p class="section-sub">Fit % is calculated deterministically from your answers and constraints. Nothing is selected until you click <strong>Choose this route</strong>.</p>
+</div>
+<p class="disclaimer-note">Route data is curated guidance — verify dates and eligibility on official sites.</p>
+<div id="compare-grid" class="bento-compare"></div>
+<div class="panel-actions"><button type="button" id="back-to-discover" class="btn btn-cream">Edit quiz answers</button></div>
+</div>
+</section>
+<div id="step-dashboard" class="step-panel" hidden>
+<section id="band-route" class="band band-navy" aria-labelledby="heading-route">
+<div class="container">
+<div class="section-head">
+<p class="act-label">ACT 03 · YOUR ROUTE</p>
+<h2 id="heading-route" class="display-title section-title" tabindex="-1">Your <em>route</em></h2>
+<p id="route-meta" class="section-sub"></p>
+</div>
+<div class="route-grid">
+<article class="card tile-route" aria-labelledby="chosen-route-title">
+<div class="tile-header">
+<div><p class="act-label">CHOSEN PATHWAY</p><h3 id="chosen-route-title">Roadmap</h3></div>
+<div class="date-picker-group">
+<label for="start-date" class="field-label">Start date</label>
+<div class="inline-control"><input id="start-date" type="date" required><button type="button" id="update-start-date" class="btn btn-outline btn-sm">Update</button></div>
+</div>
+</div>
+<ol id="milestone-timeline" class="timeline"></ol>
+</article>
+<article class="card tile-next" aria-labelledby="heading-next">
+<p class="act-label">UP NEXT</p>
+<h3 id="heading-next">Next milestone</h3>
+<p id="next-milestone-title" class="next-title">Loading…</p>
+<p id="next-milestone-meta" class="card-sub"></p>
+</article>
+</div>
+</div>
+</section>
+<section id="band-week" class="band band-mustard" aria-labelledby="heading-week">
+<div class="container">
+<div class="section-head">
+<p class="act-label">ACT 04 · THIS WEEK</p>
+<h2 id="heading-week" class="display-title section-title" tabindex="-1">This <em>week</em></h2>
+<p id="week-subtitle" class="section-sub"></p>
+</div>
+<div class="week-grid">
+<article class="card tile-progress" aria-labelledby="heading-progress">
+<p class="act-label">COMPLETION</p>
+<h3 id="heading-progress">Progress</h3>
+<div class="week-numeral-box"><span class="act-label">WEEK</span><span id="week-number-display" class="mustard-numeral">01</span></div>
+<div class="ring-wrap">
+<svg class="progress-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+<circle class="ring-track" cx="60" cy="60" r="50"></circle>
+<circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+</svg>
+<div class="ring-center"><span id="progress-percent-text" class="ring-value">0%</span><span class="ring-caption">this week</span></div>
+</div>
+<div id="progress-bar" class="sr-only" role="progressbar" aria-label="Weekly task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0% complete</div>
+<p id="week-stats" class="stat-summary">Week 1 · Load 1.0x</p>
+</article>
+<article class="card tile-week" aria-labelledby="heading-tasks">
+<div class="tile-header">
+<div><p class="act-label">ACTIONABLE STEPS</p><h3 id="heading-tasks">Weekly action list</h3></div>
+<div class="hours-control">
+<label for="hours-per-week" class="field-label">Hours / week (1–40)</label>
+<div class="inline-control"><input id="hours-per-week" type="number" min="1" max="40" value="10" required><button type="button" id="refresh-week" class="btn btn-outline btn-sm">Refresh</button></div>
+</div>
+</div>
+<div id="week-tasks" class="task-list"></div>
+<div class="tile-actions"><button type="button" id="download-ics" class="btn btn-ink btn-sm">Add to calendar (.ics)</button></div>
+</article>
+</div>
+</div>
+</section>
+<section id="band-checkin" class="band band-red" aria-labelledby="heading-checkin">
+<div class="container">
+<div class="section-head">
+<p class="act-label">ACT 05 · RECALCULATING</p>
+<h2 id="heading-checkin" class="display-title section-title" tabindex="-1">Weekly <em>check-in</em></h2>
+<p id="checkin-summary" class="section-sub">0 of 0 tasks completed</p>
+</div>
+<div id="proposal-banner" class="card proposal-card" hidden></div>
+<article class="card tile-checkin" aria-labelledby="heading-checkin-form">
+<h3 id="heading-checkin-form">Report your week</h3>
+<form id="checkin-form" novalidate>
+<div class="field-group">
+<label for="checkin-note" class="field-label">How did this week go? (optional, max 300 chars)</label>
+<textarea id="checkin-note" name="note" rows="2" maxlength="300" placeholder="e.g. Exams next week, or I now love design and drawing"></textarea>
+</div>
+<div class="tile-actions">
+<button type="submit" id="submit-checkin" class="btn btn-red">Submit check-in</button>
+<button type="button" id="simulate-week" class="btn btn-outline">Simulate next week</button>
+</div>
+</form>
+<p id="checkin-feedback" class="feedback-note" hidden></p>
+</article>
+<div class="utility-bar card">
+<p class="utility-copy">Saved locally in your browser. Route data is curated guidance — verify dates and eligibility on official sites.</p>
+<div class="utility-actions">
+<button type="button" id="change-route-btn" class="btn btn-outline btn-sm">Compare routes</button>
+<button type="button" id="export-json" class="btn btn-outline btn-sm">Export plan (JSON)</button>
+<button type="button" id="reset-journey" class="btn btn-ink btn-sm">Reset journey</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="band band-ink site-footer">
+<div class="container footer-inner">
+<span class="act-label">DISHA · CAREER GPS</span>
+<p>Deterministic scoring &amp; milestone engine + Gemini personalisation with full offline fallback.</p>
+</div>
+</footer>
+</body>
+</html>

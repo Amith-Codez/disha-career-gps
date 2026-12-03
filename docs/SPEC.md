@@ -76,17 +76,17 @@ pytest + pytest-cov (fail under 95%), httpx TestClient. Tests for scoring, ranki
 ## 11. Deliverables in repo
 README.md (see AGENTS.md for the required sections), SECURITY.md, LICENSE (MIT), .env.example, Dockerfile, .dockerignore, .gitignore, pyproject.toml, requirements.txt, requirements-dev.txt, .github/workflows/ci.yml.
 
-## 12. Visual design: portfolio-grade, student-friendly
-Goal: look like a top designer's portfolio (clean, bold, confident) while staying fast and fully accessible. **Pure CSS only: no UI/animation libraries, no web fonts from CDNs, no canvas/WebGL.**
-- **Layout:** generous whitespace, max-width 1120px, 8px spacing scale, **bento-grid** cards for the route comparison and the dashboard (asymmetric tiles: big "Your route" tile, smaller "This week", "Progress", "Next milestone" tiles).
-- **Typography:** system font stack (`ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, sans-serif`). Oversized display headings (clamp 2.5rem→4.5rem, letter-spacing −0.02em, weight 800) with one highlighted word in the accent colour. Body 1.0625rem / 1.6.
-- **Colour (CSS custom properties; light + dark via prefers-color-scheme plus a toggle):**
-  - Light: background `#FAFAF7`, surface `#FFFFFF`, ink `#111111`, muted `#5B5B5B`, border `#E7E5E0`
-  - Dark: background `#0E0E10`, surface `#17171A`, ink `#F4F4F5`, muted `#A1A1AA`, border `#26262B`
-  - Primary accent **electric indigo `#4F46E5`** (dark mode `#818CF8`), warm secondary **saffron `#F59E0B`** used sparingly for highlights/badges, success `#16A34A`. Every text/background pair ≥ 4.5:1.
-  - 60/30/10 rule: 60% neutral background, 30% surfaces/ink, 10% accent.
-- **Components:** pill buttons (primary filled, secondary outline), soft-shadow rounded cards (radius 20px) with a subtle hover lift, chips for exams and Career OS blocks, a big circular SVG progress ring, a vertical timeline with a glowing "you are here" node, a step indicator (Discover → Compare → Route → This week), a quiz with large tappable option cards (radio inputs styled as cards, 48px+ targets), and an aria-live banner for "Recalculating…".
-- **Motion:** CSS-only, 150–300ms ease-out: staggered fade/slide-in of cards on step change, a recalculation shimmer, a progress ring transition. All disabled under `prefers-reduced-motion: reduce`.
-- **Hero:** "From *confused* to *clear*." Big headline, one-line subtitle, primary CTA "Find my route", and three stat chips ("6 real routes after Class 10", "Weekly plan", "Recalculates when life happens").
-- **Student-friendly copy:** short sentences, second person, encouraging, no jargon. Emoji only as decoration (aria-hidden).
-- Mobile-first, works at 320px; the bento grid collapses to one column.
+## 12. Visual design: colour-blocked editorial (retro print)
+"Colour blocking + editorial serif/mono typography." Pure CSS: no libraries, no CDN or web fonts, no canvas/WebGL.
+- **Colour blocking:** every section is ONE big flat colour, edge to edge. No gradients, no busy backgrounds. Sections alternate.
+- **Palette (CSS custom properties):** cream `#F4EBDC` (page), ink `#1B1A17`, terracotta `#B5462B`, mustard `#E0A526`, forest `#2F4A3A`, navy `#1F2A44`, postal red `#B3261E`. Cream text on terracotta/forest/navy/red, ink text on cream/mustard. Every pair must be ≥ 4.5:1 (verify; darken a colour if needed).
+- **One accent:** mustard/gold only for the important numbers (fit %, progress %, week number).
+- **Paper grain:** a faint noise texture over everything via an inline SVG feTurbulence data: URI background (CSP allows data: images), opacity ≈ 0.06, `pointer-events: none`.
+- **Type:** giant serif display headline, magazine-cover style: `font-family: Fraunces, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif`, clamp(3rem, 9vw, 7.5rem), line-height 0.92, letter-spacing −0.03em, weight 700–800. **One word in italic** per headline (e.g. "From *confused* to clear."; "Your *route*"; "This *week*").
+- **Labels:** tiny uppercase monospace with wide tracking: `ui-monospace, "SF Mono", Menlo, monospace`, 0.72rem, letter-spacing 0.18em, e.g. "ACT 01 · DISCOVER", "ACT 02 · COMPARE", "ACT 03 · YOUR ROUTE", "ACT 04 · THIS WEEK", "ACT 05 · RECALCULATING".
+- **Contrast of scale:** giant serif against tiny mono labels is the design. Body text in a clean system sans at 1.0625rem.
+- **Section colours:** Hero = terracotta; Discover = cream; Compare = forest; Your route = navy; This week = mustard; Check-in = postal red; Footer = ink.
+- **Components:** flat cards with a 2px ink border and a hard offset shadow (`6px 6px 0 ink`), no blur; square-ish radius 4px; pill buttons with a 2px border; route cards show the fit % as a huge mustard numeral; the timeline is a thick vertical rule with numbered stops; quiz options are large bordered tiles (radio inputs, 48px+ targets); an SVG progress ring with the percentage in serif.
+- **Motion:** minimal CSS only (150–250ms): card lift on hover/focus, section reveal. Disabled under `prefers-reduced-motion`.
+- **Dark mode:** keep the colour blocks; only the cream page sections switch to ink with cream text.
+- Mobile-first; works at 320px; giant headline scales with clamp.
