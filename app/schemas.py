@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from datetime import date
 from enum import StrEnum
 
@@ -36,25 +35,7 @@ from app.config import (
     YEARS_BEFORE_EARNING_MAX,
     YEARS_BEFORE_EARNING_MIN,
 )
-
-_CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
-_HTML_TAG_RE = re.compile(r"<[^>]*>")
-_WHITESPACE_RE = re.compile(r"\s+")
-
-
-def sanitise_text(value: str) -> str:
-    """Strip HTML tags, control characters, and excess whitespace from untrusted text.
-
-    Args:
-        value: Raw user-supplied string.
-
-    Returns:
-        Cleaned single-line string safe for engine processing and prompt inclusion.
-    """
-    cleaned = _HTML_TAG_RE.sub(" ", value)
-    cleaned = _CONTROL_CHAR_RE.sub(" ", cleaned)
-    cleaned = _WHITESPACE_RE.sub(" ", cleaned)
-    return cleaned.strip()
+from app.security import sanitise_text
 
 
 class StrictModel(BaseModel):
@@ -328,6 +309,20 @@ class RouteChangeProposal(StrictModel):
     reason: str
     transferable_skills: list[str]
     new_skills: list[str]
+
+
+class AIStatus(StrEnum):
+    """Operational mode of the AI explanation layer."""
+
+    GEMINI = "gemini"
+    FALLBACK = "fallback"
+
+
+class HealthResponse(StrictModel):
+    """Response payload for GET /api/health."""
+
+    status: str = "ok"
+    ai: AIStatus
 
 
 class CheckinResult(StrictModel):

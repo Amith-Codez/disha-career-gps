@@ -10,12 +10,14 @@ BASE_DIR: Path = Path(__file__).resolve().parent.parent
 APP_DIR: Path = Path(__file__).resolve().parent
 DATA_DIR: Path = APP_DIR / "data"
 ROUTES_DATA_PATH: Path = DATA_DIR / "routes.json"
+PUBLIC_DIR: Path = BASE_DIR / "public"
 
 # Environment defaults
 DEFAULT_GEMINI_MODEL: str = "gemini-2.5-flash"
 AI_TIMEOUT_SECONDS: float = 8.0
 AI_CACHE_TTL_SECONDS: int = 3600
 AI_CACHE_MAX_SIZE: int = 256
+AI_TEMPERATURE: float = 0.3
 
 # Assessment and input validation bounds
 ASSESSMENT_QUESTION_COUNT: int = 10
@@ -135,10 +137,30 @@ ROUTE_INTEREST_KEYWORDS: dict[str, tuple[str, ...]] = {
     "iti-apprentice": ("iti", "electrician", "trade", "apprentice", "technician", "wiring"),
 }
 
-# API security & rate limiting constants
+# API security, caching & rate limiting constants
+API_PREFIX: str = "/api"
 RATE_LIMIT_REQUESTS: int = 30
 RATE_LIMIT_WINDOW_SECONDS: int = 60
 MAX_REQUEST_BODY_BYTES: int = 32_768
+GZIP_MINIMUM_SIZE_BYTES: int = 500
+STATIC_CACHE_CONTROL: str = "public, max-age=3600"
+CSP_POLICY: str = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self'; "
+    "img-src 'self' data:; "
+    "connect-src 'self'; "
+    "frame-ancestors 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'"
+)
+SECURITY_HEADERS: dict[str, str] = {
+    "Content-Security-Policy": CSP_POLICY,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "geolocation=(), microphone=(), camera=(), payment=(), usb=()",
+    "X-Frame-Options": "DENY",
+}
 
 
 def get_gemini_api_key() -> str:
