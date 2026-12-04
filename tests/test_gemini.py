@@ -276,3 +276,68 @@ def test_ttl_lru_cache_eviction_and_expiry() -> None:
     assert cache.get("a") is None
     cache.clear()
     assert cache.get("c") is None
+
+
+def test_groq_backup_triggers_when_gemini_fails_and_falls_back_on_error(
+    monkeypatch: pytest.MonkeyPatch,
+    catalog_routes: tuple[RouteData, ...],
+) -> None:
+    gemini.clear_ai_cache()
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq")
+    assert gemini.is_ai_configured() is True
+
+    async def failing_gemini(**_kwargs: Any) -> Any:
+        raise RuntimeError("503 unavailable")
+
+    monkeypatch.setattr(gemini.genai, "Client", lambda api_key: _FakeClient(failing_gemini))
+
+    class _FakeResp:
+        def __init__(self, payload: dict[str, Any]) -> None:
+            self._body = json.dumps(payload).encode("utf-8")
+
+        def read(self) -> bytes:
+            return self._body
+
+        def __enter__(self) -> _FakeResp:
+            return self
+
+        def __exit__(self, *_args: Any) -> None:
+            return None
+
+    monkeypatch.setattr(
+        gemini.urllib.request,
+        "urlopen",
+        lambda *_a, **_kw: _FakeResp(
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "why": "Groq backup fit reason.",
+                                    "risk": "Groq backup honest risk.",
+                                }
+                            )
+                        }
+                    }
+                ]
+            }
+        ),
+    )
+
+    route = _sample_route(catalog_routes, "mpc-btech-cse")
+    profile = compute_riasec_profile([5, 5, 2, 2, 3, 4, 5, 2, 2, 3])
+    fit = asyncio.run(gemini.explain_fit(profile, route))
+    assert fit.why == "Groq backup fit reason."
+    assert fit.risk == "Groq backup honest risk."
+
+    # Empty or failing Groq falls back cleanly to routes.json template
+    gemini.clear_ai_cache()
+    monkeypatch.setattr(
+        gemini.urllib.request,
+        "urlopen",
+        lambda *_a, **_kw: _FakeResp({"choices": [{"message": {"content": "   "}}]}),
+    )
+    fallback_fit = asyncio.run(gemini.explain_fit(profile, route))
+    assert fallback_fit.why == route.fallback_why

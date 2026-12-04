@@ -7,6 +7,7 @@ import hashlib
 import json
 import logging
 import time
+import urllib.request
 from collections import OrderedDict
 from collections.abc import Callable
 from typing import Any
@@ -23,6 +24,7 @@ from app.config import (
     AI_TIMEOUT_SECONDS,
     AI_WHY_MAX_CHARS,
     CHECKIN_NOTE_MAX_LENGTH,
+    GROQ_API_URL,
     MAX_WEEKLY_TASKS,
     MIN_WEEKLY_TASKS,
     STUDENT_NAME_MAX_LENGTH,
@@ -32,6 +34,8 @@ from app.config import (
     TASK_TITLE_MAX_CHARS,
     get_gemini_api_key,
     get_gemini_model,
+    get_groq_api_key,
+    get_groq_model,
 )
 from app.engine.planner import build_week_plan, select_task_count
 from app.schemas import (
@@ -145,8 +149,8 @@ def clear_ai_cache() -> None:
 
 
 def is_ai_configured() -> bool:
-    """Return True when a non-empty GEMINI_API_KEY is available."""
-    return bool(get_gemini_api_key())
+    """Return True when Gemini or Groq API credentials are available."""
+    return bool(get_gemini_api_key() or get_groq_api_key())
 
 
 def _hash_cache_key(operation: str, payload: dict[str, Any]) -> str:
@@ -164,6 +168,42 @@ def _create_client(api_key: str) -> genai.Client:
     return genai.Client(api_key=api_key)
 
 
+_FIT_GEMINI_SCHEMA = types.Schema(
+    type=types.Type.OBJECT,
+    properties={
+        "why": types.Schema(type=types.Type.STRING),
+        "risk": types.Schema(type=types.Type.STRING),
+    },
+    required=["why", "risk"],
+)
+
+_WEEKLY_TASKS_GEMINI_SCHEMA = types.Schema(
+    type=types.Type.OBJECT,
+    properties={
+        "tasks": types.Schema(
+            type=types.Type.ARRAY,
+            items=types.Schema(
+                type=types.Type.OBJECT,
+                properties={
+                    "title": types.Schema(type=types.Type.STRING),
+                    "detail": types.Schema(type=types.Type.STRING),
+                    "minutes": types.Schema(type=types.Type.INTEGER),
+                },
+                required=["title", "detail", "minutes"],
+            ),
+        )
+    },
+    required=["tasks"],
+)
+
+
+def _gemini_schema_for(schema_cls: type[BaseModel]) -> types.Schema:
+    """Return a Gemini-compatible Schema without additionalProperties."""
+    if schema_cls is FitExplanation:
+        return _FIT_GEMINI_SCHEMA
+    return _WEEKLY_TASKS_GEMINI_SCHEMA
+
+
 async def _call_gemini_structured[ModelT: BaseModel](
     prompt: str,
     schema_cls: type[ModelT],
@@ -175,7 +215,7 @@ async def _call_gemini_structured[ModelT: BaseModel](
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM_INSTRUCTION,
         response_mime_type="application/json",
-        response_schema=schema_cls,
+        response_schema=_gemini_schema_for(schema_cls),
         temperature=AI_TEMPERATURE,
     )
     response = await asyncio.wait_for(
@@ -191,6 +231,78 @@ async def _call_gemini_structured[ModelT: BaseModel](
         msg = "Gemini returned an empty response."
         raise ValueError(msg)
     return schema_cls.model_validate_json(raw_text)
+
+
+def _post_groq_sync(prompt: str, api_key: str, model_name: str) -> str:
+    """Send a synchronous OpenAI-compatible JSON completion request to Groq."""
+    payload = json.dumps(
+        {
+            "model": model_name,
+            "messages": [
+                {"role": "system", "content": SYSTEM_INSTRUCTION},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": AI_TEMPERATURE,
+            "response_format": {"type": "json_object"},
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        GROQ_API_URL,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "disha-career-gps/1.0",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=AI_TIMEOUT_SECONDS) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    content = data["choices"][0]["message"]["content"]
+    if not isinstance(content, str) or not content.strip():
+        msg = "Groq returned an empty response."
+        raise ValueError(msg)
+    return content
+
+
+async def _call_groq_structured[ModelT: BaseModel](
+    prompt: str,
+    schema_cls: type[ModelT],
+    api_key: str,
+    model_name: str,
+) -> ModelT:
+    """Call Groq asynchronously in a worker thread and validate structured JSON."""
+    raw_text = await asyncio.wait_for(
+        asyncio.to_thread(_post_groq_sync, prompt, api_key, model_name),
+        timeout=AI_TIMEOUT_SECONDS,
+    )
+    return schema_cls.model_validate_json(raw_text)
+
+
+async def _call_ai_with_backup[ModelT: BaseModel](
+    prompt: str,
+    schema_cls: type[ModelT],
+    gemini_key: str,
+    gemini_model: str,
+    groq_key: str,
+    groq_model: str,
+    context_label: str,
+) -> ModelT | None:
+    """Try Gemini first, then optional Groq backup, returning None on total failure."""
+    if gemini_key:
+        try:
+            return await _call_gemini_structured(prompt, schema_cls, gemini_key, gemini_model)
+        except Exception as exc:
+            logger.warning(
+                "Gemini fallback triggered for %s: %s",
+                context_label,
+                type(exc).__name__,
+            )
+    if groq_key:
+        try:
+            return await _call_groq_structured(prompt, schema_cls, groq_key, groq_model)
+        except Exception as exc:
+            logger.warning("Groq fallback triggered for %s: %s", context_label, type(exc).__name__)
+    return None
 
 
 def _build_fit_prompt(
@@ -210,7 +322,8 @@ def _build_fit_prompt(
         f"exams={route.exams}, first_jobs={route.first_jobs}\n"
         f"Student name data: {safe_name}\n"
         f"Student note data: {safe_note}\n"
-        f"Constraints: why <= {AI_WHY_MAX_CHARS} chars, risk <= {AI_RISK_MAX_CHARS} chars."
+        f"Constraints: keep 'why' concise (under 180 chars, max {AI_WHY_MAX_CHARS} chars) and "
+        f"'risk' concise (under 130 chars, max {AI_RISK_MAX_CHARS} chars)."
     )
 
 
@@ -240,8 +353,8 @@ def _build_tasks_prompt(
         f"Reference task ideas: {json.dumps(templates_summary)}\n"
         f"Student name data: {safe_name}\n"
         f"Student note data: {safe_note}\n"
-        f"Constraints: {MIN_WEEKLY_TASKS}-{MAX_WEEKLY_TASKS} tasks; "
-        f"title <= {TASK_TITLE_MAX_CHARS} chars, "
+        f"Return JSON object with key 'tasks' containing {MIN_WEEKLY_TASKS}-{MAX_WEEKLY_TASKS} "
+        f"items; title <= {TASK_TITLE_MAX_CHARS} chars, "
         f"detail <= {TASK_DETAIL_MAX_CHARS} chars, "
         f"minutes integer {TASK_MINUTES_MIN}-{TASK_MINUTES_MAX}."
     )
@@ -285,15 +398,18 @@ async def explain_fit(
     Returns:
         Validated FitExplanation from Gemini, cache, or deterministic template fallback.
     """
-    api_key = get_gemini_api_key()
-    if not api_key:
+    gemini_key = get_gemini_api_key()
+    groq_key = get_groq_api_key()
+    if not gemini_key and not groq_key:
         return _fallback_fit(route)
 
     model_name = get_gemini_model()
+    groq_model = get_groq_model()
     cache_key = _hash_cache_key(
         "explain_fit",
         {
             "model": model_name,
+            "groq_model": groq_model if groq_key else "",
             "profile": profile.model_dump(),
             "route_id": route.id,
             "name": wrap_student_note(student_name, STUDENT_NAME_MAX_LENGTH),
@@ -305,14 +421,16 @@ async def explain_fit(
         return cached
 
     prompt = _build_fit_prompt(profile, route, student_name, student_note)
-    try:
-        result = await _call_gemini_structured(prompt, FitExplanation, api_key, model_name)
-    except Exception as exc:
-        logger.warning(
-            "Gemini explain_fit fallback triggered for %s: %s",
-            route.id,
-            type(exc).__name__,
-        )
+    result = await _call_ai_with_backup(
+        prompt=prompt,
+        schema_cls=FitExplanation,
+        gemini_key=gemini_key,
+        gemini_model=model_name,
+        groq_key=groq_key,
+        groq_model=groq_model,
+        context_label=route.id,
+    )
+    if result is None:
         return _fallback_fit(route)
 
     _AI_CACHE.set(cache_key, result)
@@ -342,17 +460,20 @@ async def weekly_tasks(
     Returns:
         Validated WeeklyTasksResponse from Gemini, cache, or deterministic fallback.
     """
-    api_key = get_gemini_api_key()
-    if not api_key:
+    gemini_key = get_gemini_api_key()
+    groq_key = get_groq_api_key()
+    if not gemini_key and not groq_key:
         return _fallback_weekly_tasks(route, milestone, hours, load)
 
     model_name = get_gemini_model()
+    groq_model = get_groq_model()
     effective_hours = hours * load
     task_count = select_task_count(effective_hours, load, len(milestone.task_templates))
     cache_key = _hash_cache_key(
         "weekly_tasks",
         {
             "model": model_name,
+            "groq_model": groq_model if groq_key else "",
             "profile": profile.model_dump(),
             "route_id": route.id,
             "milestone_id": milestone.id,
@@ -369,15 +490,16 @@ async def weekly_tasks(
     prompt = _build_tasks_prompt(
         profile, route, milestone, hours, load, task_count, student_name, student_note
     )
-    try:
-        result = await _call_gemini_structured(prompt, WeeklyTasksResponse, api_key, model_name)
-    except Exception as exc:
-        logger.warning(
-            "Gemini weekly_tasks fallback triggered for %s/%s: %s",
-            route.id,
-            milestone.id,
-            type(exc).__name__,
-        )
+    result = await _call_ai_with_backup(
+        prompt=prompt,
+        schema_cls=WeeklyTasksResponse,
+        gemini_key=gemini_key,
+        gemini_model=model_name,
+        groq_key=groq_key,
+        groq_model=groq_model,
+        context_label=f"{route.id}/{milestone.id}",
+    )
+    if result is None:
         return _fallback_weekly_tasks(route, milestone, hours, load)
 
     _AI_CACHE.set(cache_key, result)

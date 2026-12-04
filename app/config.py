@@ -18,6 +18,8 @@ load_dotenv(BASE_DIR / ".env", override=False)
 
 # Environment defaults
 DEFAULT_GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+DEFAULT_GROQ_MODEL: str = "openai/gpt-oss-20b"
+GROQ_API_URL: str = "https://api.groq.com/openai/v1/chat/completions"
 AI_TIMEOUT_SECONDS: float = 8.0
 AI_CACHE_TTL_SECONDS: int = 3600
 AI_CACHE_MAX_SIZE: int = 256
@@ -176,3 +178,14 @@ def get_gemini_model() -> str:
     """Return the configured Gemini model name from environment variables."""
     model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()
     return model or DEFAULT_GEMINI_MODEL
+
+
+def get_groq_api_key() -> str:
+    """Return the optional Groq backup API key from environment variables."""
+    return os.getenv("GROQ_API_KEY", "").strip()
+
+
+def get_groq_model() -> str:
+    """Return the configured Groq backup model name from environment variables."""
+    model = os.getenv("GROQ_MODEL", DEFAULT_GROQ_MODEL).strip()
+    return model or DEFAULT_GROQ_MODEL

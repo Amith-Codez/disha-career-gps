@@ -8,6 +8,12 @@ from app.data import load_routes
 from app.schemas import Assessment, BudgetBand, RouteData
 
 
+@pytest.fixture(autouse=True)
+def _isolate_api_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+
+
 @pytest.fixture(scope="session")
 def catalog_routes() -> tuple[RouteData, ...]:
     return load_routes()
