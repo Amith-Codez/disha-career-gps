@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # Filesystem paths
 BASE_DIR: Path = Path(__file__).resolve().parent.parent
 APP_DIR: Path = Path(__file__).resolve().parent
@@ -12,8 +14,10 @@ DATA_DIR: Path = APP_DIR / "data"
 ROUTES_DATA_PATH: Path = DATA_DIR / "routes.json"
 PUBLIC_DIR: Path = BASE_DIR / "public"
 
+load_dotenv(BASE_DIR / ".env", override=False)
+
 # Environment defaults
-DEFAULT_GEMINI_MODEL: str = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 AI_TIMEOUT_SECONDS: float = 8.0
 AI_CACHE_TTL_SECONDS: int = 3600
 AI_CACHE_MAX_SIZE: int = 256

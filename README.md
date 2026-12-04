@@ -101,7 +101,7 @@ gcloud run deploy disha-career-gps \
   --source . \
   --region asia-south1 \
   --allow-unauthenticated \
-  --set-env-vars GEMINI_MODEL=gemini-2.5-flash
+  --set-env-vars GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 *(Store `GEMINI_API_KEY` in Cloud Run secrets or `--set-env-vars` if live Gemini personalisation is desired; omit it to run in deterministic offline mode.)*
@@ -119,7 +119,7 @@ vercel deploy --prod
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
 | `GEMINI_API_KEY` | *(empty)* | Google Gemini API key. Leave unset to run in full offline template fallback mode. |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model ID used by `google-genai`. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model ID used by `google-genai`. |
 | `LOG_LEVEL` | `INFO` | Optional application log verbosity. |
 
 ---
